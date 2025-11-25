@@ -6,7 +6,7 @@
     <p class="lead">Organize your tasks efficiently.</p>
     {% if current_user.is_authenticated %}
         <p>Hello, {{ current_user.username }}!</p>
-        <a class="btn btn-primary btn-lg" href="#" role="button">View Tasks</a>
+        <a class="btn btn-primary btn-lg" href="{{ url_for('dashboard') }}" role="button">Go to Dashboard</a>
     {% else %}
         <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}" role="button">Get Started</a>
     {% endif %}

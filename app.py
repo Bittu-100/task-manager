@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user, UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
+from datetime import datetime
 
 # Initialize extensions
 db = SQLAlchemy()
@@ -120,6 +121,74 @@ def logout():
     logout_user()
     flash('You have been logged out.', 'info')
     return redirect(url_for('home'))
+
+# Task Management Routes
+@app.route('/dashboard')
+@login_required
+def dashboard():
+    # Get user's tasks
+    user_tasks = Task.query.filter_by(user_id=current_user.id).order_by(Task.created_at.desc()).all()
+    
+    # Calculate statistics
+    total_tasks = len(user_tasks)
+    completed_tasks = len([task for task in user_tasks if task.completed])
+    pending_tasks = total_tasks - completed_tasks
+    
+    return render_template('dashboard.html', 
+                         tasks=user_tasks,
+                         total_tasks=total_tasks,
+                         completed_tasks=completed_tasks,
+                         pending_tasks=pending_tasks)
+
+@app.route('/create_task', methods=['POST'])
+@login_required
+def create_task():
+    title = request.form['title']
+    description = request.form['description']
+    
+    new_task = Task(
+        title=title,
+        description=description,
+        user_id=current_user.id
+    )
+    
+    db.session.add(new_task)
+    db.session.commit()
+    
+    flash('Task created successfully!', 'success')
+    return redirect(url_for('dashboard'))
+
+@app.route('/complete_task/<int:task_id>')
+@login_required
+def complete_task(task_id):
+    task = Task.query.get_or_404(task_id)
+    
+    # Ensure the task belongs to the current user
+    if task.user_id != current_user.id:
+        flash('You can only modify your own tasks!', 'danger')
+        return redirect(url_for('dashboard'))
+    
+    task.completed = True
+    db.session.commit()
+    
+    flash('Task marked as completed!', 'success')
+    return redirect(url_for('dashboard'))
+
+@app.route('/delete_task/<int:task_id>')
+@login_required
+def delete_task(task_id):
+    task = Task.query.get_or_404(task_id)
+    
+    # Ensure the task belongs to the current user
+    if task.user_id != current_user.id:
+        flash('You can only delete your own tasks!', 'danger')
+        return redirect(url_for('dashboard'))
+    
+    db.session.delete(task)
+    db.session.commit()
+    
+    flash('Task deleted successfully!', 'success')
+    return redirect(url_for('dashboard'))
 
 if __name__ == '__main__':
     app.run(debug=True)
