@@ -22,26 +22,28 @@ A Flask-based web application for managing personal tasks with user authenticati
 ## Installation
 
 1. Clone the repository:
-```bash
+
 git clone https://github.com/YOUR_USERNAME/task-manager.git
 cd task-manager
 
 
 
-Create a virtual environment:
-
+2. Create a virtual environment:
 
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
-Install dependencies:
+
+3. Install dependencies:
 
 pip install -r requirements.txt
-Run the application:
+
+4. Run the application:
 
 python app.py
-Open http://localhost:5000 in your browser
 
-Project Structure
+5. Open http://localhost:5000 in your browser
+
+## Project Structure
 
 task-manager/
 ├── app.py              # Main Flask application
@@ -55,26 +57,26 @@ task-manager/
 └── README.md
 
 
-Usage:
+## Usage:
 
-    Register a new account or login
+- Register a new account or login
 
-    Navigate to the Dashboard
+- Navigate to the Dashboard
 
-    Create new tasks using the form
+- Create new tasks using the form
 
-    Mark tasks as complete or delete them
+- Mark tasks as complete or delete them
 
-    View your task statistics
+- View your task statistics
 
-Future Enhancements:
+## Future Enhancements:
 
-    Task categories and tags
+- Task categories and tags
 
-    Due dates and reminders
+- Due dates and reminders
 
-    Task sharing between users
+- Task sharing between users
 
-    File attachments
+- File attachments
 
-    REST API
+- REST API
