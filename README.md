@@ -43,19 +43,6 @@ python app.py
 
 5. Open http://localhost:5000 in your browser
 
-## Project Structure
-
-task-manager/
-├── app.py              # Main Flask application
-├── requirements.txt    # Python dependencies
-├── templates/          # HTML templates
-│   ├── base.html
-│   ├── home.html
-│   ├── login.html
-│   ├── register.html
-│   └── dashboard.html
-└── README.md
-
 
 ## Usage:
 
